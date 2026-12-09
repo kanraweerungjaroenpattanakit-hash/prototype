@@ -1,371 +1,148 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>โพไซดอน (POSEIDON) | Smart Canal Watch</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        :root {
-            --bg-body: #f1f5f9;
-            --bg-card: #ffffff;
-            --bg-dark: #0f172a;
-            --bg-dark-sub: #1e293b;
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --primary: #06b6d4;
-            --emerald: #10b981;
-            --emerald-bg: #ecfdf5;
-            --emerald-border: #a7f3d0;
-            --amber: #f59e0b;
-            --amber-bg: #fffbeb;
-            --amber-border: #fde68a;
-            --red: #ef4444;
-            --red-bg: #fef2f2;
-            --red-border: #fecaca;
-            --line-green: #06C755;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>โพไซดอน (POSEIDON) | Smart Canal Watch</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body { background: #f1f5f9; color: #1e293b; min-height: 100vh; display: flex; flex-direction: column; }
+  header { background: #0f172a; color: #fff; padding: 14px 20px; position: sticky; top: 0; z-index: 50; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+  .nav { max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo { background: #06b6d4; color: #0f172a; font-weight: 900; width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .brand h1 { font-size: 17px; }
+  .brand p { font-size: 11px; color: #94a3b8; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .group { background: #1e293b; padding: 4px; border-radius: 10px; display: flex; gap: 4px; }
+  button { border: none; cursor: pointer; font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 7px; transition: 0.2s; }
+  .tab { background: transparent; color: #cbd5e1; }
+  .tab.active { background: #06b6d4; color: #0f172a; }
+  .btn-ok { background: #065f46; color: #6ee7b7; }
+  .btn-ok:hover { background: #10b981; color: #fff; }
+  .btn-warn { background: #78350f; color: #fcd34d; }
+  .btn-warn:hover { background: #f59e0b; color: #fff; }
+  .btn-bad { background: #e11d48; color: #fff; }
+  .btn-bad:hover { background: #be123c; }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
-        }
+  .toast { position: fixed; top: 75px; right: 20px; max-width: 340px; width: calc(100% - 40px); background: #fff; border-left: 5px solid #06C755; border-radius: 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.2); padding: 14px; z-index: 99; display: none; gap: 10px; align-items: flex-start; }
+  .toast.show { display: flex; }
+  .line-tag { background: #06C755; color: #fff; font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 5px; }
 
-        body {
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
+  main { flex: 1; max-width: 1080px; width: 100%; margin: 0 auto; padding: 24px 16px; }
+  .hidden { display: none !important; }
 
-        /* Header */
-        header {
-            background-color: var(--bg-dark);
-            color: #ffffff;
-            padding: 14px 20px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-        }
+  /* Citizen */
+  .cit-wrap { max-width: 420px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .card { background: #fff; border-radius: 22px; padding: 24px; text-align: center; border: 3px solid #10b981; box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
+  .pill { display: inline-block; background: #f1f5f9; padding: 5px 12px; border-radius: 99px; font-size: 11px; color: #475569; margin-bottom: 16px; }
+  .lights { background: #0f172a; width: 84px; margin: 0 auto 18px; padding: 12px; border-radius: 18px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+  .bulb { width: 42px; height: 42px; border-radius: 50%; border: 2px solid #334155; }
+  .r-off { background: #450a0a; } .r-on { background: #ef4444; box-shadow: 0 0 20px #ef4444; }
+  .y-off { background: #451a03; } .y-on { background: #fbbf24; box-shadow: 0 0 20px #fbbf24; }
+  .g-off { background: #064e3b; } .g-on { background: #34d399; box-shadow: 0 0 20px #34d399; }
+  .st-title { font-size: 22px; font-weight: 700; color: #059669; margin-bottom: 8px; }
+  .advice { font-size: 13px; line-height: 1.5; padding: 12px; border-radius: 14px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; margin-bottom: 16px; }
+  .m-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .m-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 6px; }
+  .m-lbl { font-size: 10px; color: #64748b; }
+  .m-val { font-size: 17px; font-weight: 700; margin: 2px 0; }
+  .m-sub { font-size: 10px; font-weight: 600; color: #059669; }
+  .line-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 
-        .nav-container {
-            max-width: 1120px;
-            margin: 0 auto;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
+  /* Officer */
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .kpi { background: #fff; padding: 16px; border-radius: 16px; border: 1px solid #e2e8f0; }
+  .kpi-val { font-size: 20px; font-weight: 700; margin: 4px 0; }
+  .dash-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+  @media (max-width: 800px) { .dash-grid { grid-template-columns: 1fr; } }
+  .box { background: #fff; border-radius: 18px; padding: 18px; border: 1px solid #e2e8f0; }
+  .log { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; font-size: 12px; margin-top: 10px; }
+  .dl-btn { width: 100%; background: #0f172a; color: #fff; padding: 10px; border-radius: 10px; margin-top: 14px; }
+  footer { background: #fff; border-top: 1px solid #e2e8f0; text-align: center; padding: 14px; font-size: 11px; color: #64748b; }
+</style>
+</head>
+<body>
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="logo">🔱</div>
+      <div>
+        <h1>โพไซดอน (POSEIDON)</h1>
+        <p>Smart Canal Watch • คลองบางยาง ต.ไร่ขิง อ.สามพราน</p>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="group">
+        <button id="t-cit" class="tab active" onclick="goTab('cit')">👨‍🌾 มุมมองชาวบ้าน</button>
+        <button id="t-off" class="tab" onclick="goTab('off')">🏛️ แดชบอร์ดเจ้าหน้าที่</button>
+      </div>
+      <div class="group">
+        <button class="btn-ok" onclick="setState('normal')">ปกติ</button>
+        <button class="btn-warn" onclick="setState('warning')">เฝ้าระวัง</button>
+        <button class="btn-bad" onclick="setState('danger')">🚨 จำลองปล่อยน้ำเสีย</button>
+      </div>
+    </div>
+  </div>
+</header>
 
-        .brand-icon {
-            background: linear-gradient(135deg, #06b6d4, #2563eb);
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 2px 8px rgba(6, 182, 212, 0.4);
-        }
+<div id="toast" class="toast">
+  <span class="line-tag">LINE</span>
+  <div style="flex:1; font-size:12px;">
+    <b style="display:block; margin-bottom:3px;">LINE OA: โพไซดอน (POSEIDON)</b>
+    <span id="toast-msg" style="color:#475569;"></span>
+  </div>
+  <button onclick="document.getElementById('toast').classList.remove('show')" style="background:none; color:#94a3b8; padding:0;">✕</button>
+</div>
 
-        .brand-title {
-            font-size: 18px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+<main>
+  <!-- CITIZEN -->
+  <section id="v-cit" class="cit-wrap">
+    <div id="c-card" class="card">
+      <div class="pill">🟢 สถานีโพไซดอน จุดที่ 1 (วัดไร่ขิง) • เรียลไทม์</div>
+      <div class="lights">
+        <div id="b-red" class="bulb r-off"></div>
+        <div id="b-yel" class="bulb y-off"></div>
+        <div id="b-grn" class="bulb g-on"></div>
+      </div>
+      <div id="c-title" class="st-title">สถานะน้ำ: ปลอดภัย</div>
+      <div id="c-adv" class="advice">✅ <b>สูบน้ำเข้าสวนได้ตามปกติ</b> คุณภาพน้ำอยู่ในเกณฑ์มาตรฐาน ไม่พบสารเคมีหรือโลหะหนักปนเปื้อน ช่วยลดค่าน้ำประปาได้ทันที</div>
+      <div class="m-grid">
+        <div class="m-box"><div class="m-lbl">กรด-ด่าง (pH)</div><div id="v-ph" class="m-val">7.2</div><div id="s-ph" class="m-sub">ปกติ</div></div>
+        <div class="m-box"><div class="m-lbl">ออกซิเจน (DO)</div><div id="v-do" class="m-val">6.2</div><div id="s-do" class="m-sub">mg/L (ดี)</div></div>
+        <div class="m-box"><div class="m-lbl">สารหนู (ASV)</div><div id="v-as" class="m-val">2.0</div><div id="s-as" class="m-sub">ppb (ปลอดภัย)</div></div>
+      </div>
+    </div>
+    <div class="line-card">
+      <div style="font-size:12px;"><b>🔔 แจ้งเตือนผ่าน LINE OA โพไซดอน</b><br><span style="color:#64748b; font-size:11px;">เตือนภัยล่วงหน้าก่อนน้ำเสียไหลถึงสวน</span></div>
+      <button onclick="openToast()" style="background:#06C755; color:#fff;">ทดสอบ LINE</button>
+    </div>
+  </section>
 
-        .badge-proto {
-            font-size: 10px;
-            background: rgba(6, 182, 212, 0.2);
-            color: #67e8f9;
-            border: 1px solid rgba(6, 182, 212, 0.4);
-            padding: 2px 8px;
-            border-radius: 999px;
-            font-weight: 500;
-        }
+  <!-- OFFICER -->
+  <section id="v-off" class="hidden">
+    <div class="kpi-row">
+      <div id="k-box" class="kpi" style="border-left:5px solid #10b981;"><div class="m-lbl">สถานะสถานีจุดที่ 1</div><div id="k-st" class="kpi-val" style="color:#059669;">ปกติ (Normal)</div><div class="m-lbl">Auto-Wiper: ทำงานปกติ</div></div>
+      <div class="kpi"><div class="m-lbl">ค่าการนำไฟฟ้า (EC)</div><div id="k-ec" class="kpi-val">415 µS/cm</div><div id="k-ec-s" class="m-sub">อยู่ในเกณฑ์ธรรมชาติ</div></div>
+      <div class="kpi"><div class="m-lbl">สารอินทรีย์เคมี (COD)</div><div id="k-cod" class="kpi-val">18.0 mg/L</div><div id="k-cod-s" class="m-sub">ไม่พบน้ำเสียโรงงาน</div></div>
+      <div class="kpi"><div class="m-lbl">สารหนู (OVA 7000 ASV)</div><div id="k-as" class="kpi-val">2.0 ppb</div><div id="k-as-s" class="m-sub">มาตรฐานไม่เกิน 10 ppb</div></div>
+    </div>
 
-        .brand-sub {
-            font-size: 12px;
-            color: #94a3b8;
-            margin-top: 2px;
-        }
-
-        .controls {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .btn-group {
-            background: var(--bg-dark-sub);
-            padding: 4px;
-            border-radius: 12px;
-            display: flex;
-            gap: 4px;
-            border: 1px solid #334155;
-        }
-
-        button {
-            border: none;
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: 600;
-            border-radius: 8px;
-            padding: 7px 14px;
-            transition: all 0.2s ease;
-        }
-
-        .tab-btn {
-            background: transparent;
-            color: #cbd5e1;
-        }
-
-        .tab-btn:hover {
-            color: #ffffff;
-        }
-
-        .tab-btn.active {
-            background: var(--primary);
-            color: var(--bg-dark);
-        }
-
-        .sim-normal {
-            background: rgba(16, 185, 129, 0.15);
-            color: #34d399;
-        }
-        .sim-normal:hover { background: #10b981; color: #fff; }
-
-        .sim-warning {
-            background: rgba(245, 158, 11, 0.15);
-            color: #fbbf24;
-        }
-        .sim-warning:hover { background: #f59e0b; color: #fff; }
-
-        .sim-danger {
-            background: #e11d48;
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .sim-danger:hover { background: #be123c; }
-
-        /* LINE Notification Toast */
-        .line-toast {
-            position: fixed;
-            top: 80px;
-            right: 20px;
-            max-width: 360px;
-            width: calc(100% - 40px);
-            background: #ffffff;
-            border-left: 5px solid var(--line-green);
-            border-radius: 16px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
-            padding: 16px;
-            z-index: 200;
-            transform: translateX(130%);
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-        }
-
-        .line-toast.show {
-            transform: translateX(0);
-        }
-
-        .line-badge {
-            background: var(--line-green);
-            color: #ffffff;
-            font-weight: 700;
-            font-size: 11px;
-            padding: 4px 8px;
-            border-radius: 6px;
-            flex-shrink: 0;
-        }
-
-        .line-content {
-            flex: 1;
-        }
-
-        .line-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 4px;
-        }
-
-        .line-title {
-            font-size: 13px;
-            font-weight: 700;
-            color: #0f172a;
-        }
-
-        .line-time {
-            font-size: 10px;
-            color: #94a3b8;
-        }
-
-        .line-msg {
-            font-size: 12px;
-            color: #475569;
-            line-height: 1.5;
-        }
-
-        .line-close {
-            background: transparent;
-            color: #94a3b8;
-            padding: 2px 6px;
-            font-size: 16px;
-        }
-
-        /* Main Layout */
-        main {
-            flex: 1;
-            max-width: 1120px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 24px 16px;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        /* Citizen View */
-        .citizen-wrapper {
-            max-width: 440px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        .status-card {
-            background: var(--bg-card);
-            border-radius: 24px;
-            padding: 28px 24px;
-            text-align: center;
-            border: 3px solid var(--emerald);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
-            transition: all 0.3s ease;
-        }
-
-        .status-card.warning {
-            border-color: var(--amber);
-            animation: pulseAmber 1.8s infinite;
-        }
-
-        .status-card.danger {
-            border-color: var(--red);
-            animation: pulseRed 1.5s infinite;
-        }
-
-        @keyframes pulseRed {
-            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
-            70% { box-shadow: 0 0 0 18px rgba(239, 68, 68, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
-        }
-
-        @keyframes pulseAmber {
-            0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5); }
-            70% { box-shadow: 0 0 0 15px rgba(245, 158, 11, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
-        }
-
-        .station-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: #f1f5f9;
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 500;
-            color: #475569;
-            margin-bottom: 20px;
-        }
-
-        .dot-live {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: var(--emerald);
-            display: inline-block;
-        }
-
-        /* Traffic Light */
-        .traffic-box {
-            background: #0f172a;
-            width: 92px;
-            margin: 0 auto 20px;
-            padding: 14px 10px;
-            border-radius: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.6);
-        }
-
-        .bulb {
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            border: 2px solid #334155;
-            transition: all 0.3s ease;
-        }
-
-        .bulb-red-off { background: #450a0a; }
-        .bulb-red-on { background: #ef4444; box-shadow: 0 0 24px #ef4444; border-color: #fecaca; }
-
-        .bulb-yellow-off { background: #451a03; }
-        .bulb-yellow-on { background: #fbbf24; box-shadow: 0 0 24px #fbbf24; border-color: #fde68a; }
-
-        .bulb-green-off { background: #064e3b; }
-        .bulb-green-on { background: #34d399; box-shadow: 0 0 24px #34d399; border-color: #a7f3d0; }
-
-        .status-heading {
-            font-size: 24px;
-            font-weight: 700;
-            color: #059669;
-            margin-bottom: 10px;
-        }
-
-        .advice-box {
-            font-size: 14px;
-            line-height: 1.6;
-            padding: 14px 16px;
-            border-radius: 16px;
-            background: var(--emerald-bg);
-            border: 1px solid var(--emerald-border);
-            color: #065f46;
-            margin-bottom: 20px;
-        }
-
-        .metrics-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-        }
-
-        .metric-item {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 16px;
+    <div class="dash-grid">
+      <div class="box">
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+          <div><b style="font-size:15px;">กราฟตรวจวัดคุณภาพน้ำแบบเรียลไทม์</b><div style="font-size:11px; color:#64748b;">YSI EXO2 • s::can UV-Vis • OVA 7000</div></div>
+          <span style="font-size:11px; background:#f1f5f9; padding:4px 8px; border-radius:6px;">📍 คลองบางยาง จุดที่ 1</span>
+        </div>
+        <svg viewBox="0 0 560 190" style="width:100%; height:auto; background:#f8fafc; border-radius:10px; border:1px solid #e2e8f0;">
+          <line x1="50" y1="30" x2="540" y2="30" stroke="#e2e8f0" stroke-dasharray="4"/>
+          <line x1="50" y1="90" x2="540" y2="90" stroke="#e2e8f0" stroke-dasharray="4"/>
+          <line x1="50" y1="150" x2="540" y2="150" stroke="#cbd5e1"/>
+          <text x="10" y="34" font-size="10" fill="#64748b">สูง</text>
+          <text x="10" y="94" font-size="10" fill="#64748b">กลาง</text>
+          <text x="10" y="154" font-size="10" fill="#64748b">ปกติ</text>
+          <text x="60" y="172" font-size="10" fill="#64748b">06:00</text>
+          <text x="220" y="172" font-size="10" fill="#64748b">07:00</text>
+          <text x="380" y="172" font-size="10" fill="#64748b">08:00</text>
+          <text x="510" y="172" font-size="10" fill="#0f172a" font-weight="bold">ปัจจุบัน</text>
