@@ -10,9 +10,9 @@
   header { background: #0f172a; color: #fff; padding: 14px 20px; position: sticky; top: 0; z-index: 50; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
   .nav { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
   .brand { display: flex; align-items: center; gap: 10px; }
-  .logo { background: linear-gradient(135deg, #06b6d4, #2563eb); color: #fff; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .logo { background: #06b6d4; color: #0f172a; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; }
   .brand h1 { font-size: 17px; display: flex; align-items: center; gap: 8px; }
-  .live-badge { font-size: 10px; background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid rgba(16,185,129,0.4); padding: 2px 8px; border-radius: 99px; }
+  .live-badge { font-size: 10px; background: #064e3b; color: #34d399; border: 1px solid #10b981; padding: 2px 8px; border-radius: 99px; }
   .brand p { font-size: 11px; color: #94a3b8; margin-top: 2px; }
   .controls { display: flex; flex-wrap: wrap; gap: 8px; }
   .group { background: #1e293b; padding: 4px; border-radius: 10px; display: flex; gap: 4px; border: 1px solid #334155; }
@@ -20,19 +20,16 @@
   .tab { background: transparent; color: #cbd5e1; }
   .tab.active { background: #06b6d4; color: #0f172a; }
   .btn-ok { background: #065f46; color: #6ee7b7; }
-  .btn-ok.selected, .btn-ok:hover { background: #10b981; color: #fff; box-shadow: 0 0 10px rgba(16,185,129,0.5); }
+  .btn-ok.selected, .btn-ok:hover { background: #10b981; color: #fff; }
   .btn-warn { background: #78350f; color: #fcd34d; }
-  .btn-warn.selected, .btn-warn:hover { background: #f59e0b; color: #fff; box-shadow: 0 0 10px rgba(245,158,11,0.5); }
+  .btn-warn.selected, .btn-warn:hover { background: #f59e0b; color: #fff; }
   .btn-bad { background: #881337; color: #fda4af; }
-  .btn-bad.selected, .btn-bad:hover { background: #e11d48; color: #fff; box-shadow: 0 0 12px rgba(225,29,72,0.6); }
+  .btn-bad.selected, .btn-bad:hover { background: #e11d48; color: #fff; }
 
-  /* Alert Top Banner when Warning or Danger */
   .alert-bar { padding: 10px 16px; text-align: center; font-size: 13px; font-weight: 600; display: none; }
   .alert-bar.warn { display: block; background: #fef3c7; color: #92400e; border-bottom: 2px solid #f59e0b; }
-  .alert-bar.bad { display: block; background: #fee2e2; color: #991b1b; border-bottom: 2px solid #ef4444; animation: flashBg 1.5s infinite; }
-  @keyframes flashBg { 0%, 100% { background: #fee2e2; } 50% { background: #fecaca; } }
+  .alert-bar.bad { display: block; background: #fee2e2; color: #991b1b; border-bottom: 2px solid #ef4444; }
 
-  /* LINE Popup */
   .toast { position: fixed; top: 80px; right: 20px; max-width: 350px; width: calc(100% - 40px); background: #fff; border-left: 5px solid #06C755; border-radius: 14px; box-shadow: 0 15px 35px rgba(0,0,0,0.25); padding: 14px; z-index: 99; display: none; gap: 10px; align-items: flex-start; }
   .toast.show { display: flex; }
   .line-tag { background: #06C755; color: #fff; font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 5px; }
@@ -42,13 +39,12 @@
 
   /* Citizen View */
   .cit-wrap { max-width: 430px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
-  .card { background: #fff; border-radius: 22px; padding: 24px; text-align: center; border: 3px solid #10b981; box-shadow: 0 8px 25px rgba(0,0,0,0.06); transition: 0.3s; }
+  .card { background: #fff; border-radius: 22px; padding: 24px; text-align: center; border: 3px solid #10b981; box-shadow: 0 8px 25px rgba(0,0,0,0.06); }
   .pill { display: inline-flex; align-items: center; gap: 6px; background: #f1f5f9; padding: 5px 12px; border-radius: 99px; font-size: 11px; color: #475569; margin-bottom: 16px; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; animation: blink 1.2s infinite; }
-  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
 
   .lights { background: #0f172a; width: 84px; margin: 0 auto 18px; padding: 12px; border-radius: 18px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
-  .bulb { width: 42px; height: 42px; border-radius: 50%; border: 2px solid #334155; transition: 0.3s; }
+  .bulb { width: 42px; height: 42px; border-radius: 50%; border: 2px solid #334155; }
   .r-off { background: #450a0a; } .r-on { background: #ef4444; box-shadow: 0 0 24px #ef4444; }
   .y-off { background: #451a03; } .y-on { background: #fbbf24; box-shadow: 0 0 24px #fbbf24; }
   .g-off { background: #064e3b; } .g-on { background: #34d399; box-shadow: 0 0 24px #34d399; }
@@ -57,21 +53,20 @@
   .m-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .m-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 6px; }
   .m-lbl { font-size: 10px; color: #64748b; }
-  .m-val { font-size: 18px; font-weight: 700; margin: 2px 0; font-variant-numeric: tabular-nums; }
+  .m-val { font-size: 18px; font-weight: 700; margin: 2px 0; }
   .m-sub { font-size: 10px; font-weight: 600; color: #059669; }
   .line-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 
   /* Officer Dashboard */
   .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
-  .kpi { background: #fff; padding: 16px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
-  .kpi-val { font-size: 21px; font-weight: 700; margin: 4px 0; font-variant-numeric: tabular-nums; }
+  .kpi { background: #fff; padding: 16px; border-radius: 16px; border: 1px solid #e2e8f0; }
+  .kpi-val { font-size: 21px; font-weight: 700; margin: 4px 0; }
   .dash-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
   @media (max-width: 820px) { .dash-grid { grid-template-columns: 1fr; } }
-  .box { background: #fff; border-radius: 18px; padding: 18px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+  .box { background: #fff; border-radius: 18px; padding: 18px; border: 1px solid #e2e8f0; }
   .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; margin-top: 10px; color: #475569; }
   .log { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; font-size: 12px; margin-top: 10px; line-height: 1.4; }
   .dl-btn { width: 100%; background: #0f172a; color: #fff; padding: 11px; border-radius: 10px; margin-top: 14px; }
-  .dl-btn:hover { background: #1e293b; }
   footer { background: #fff; border-top: 1px solid #e2e8f0; text-align: center; padding: 14px; font-size: 11px; color: #64748b; }
 </style>
 </head>
@@ -82,19 +77,19 @@
     <div class="brand">
       <div class="logo">🔱</div>
       <div>
-        <h1>โพไซดอน (POSEIDON) <span class="live-badge">● LIVE SENSOR</span></h1>
+        <h1>โพไซดอน (POSEIDON) <span class="live-badge">● LIVE</span></h1>
         <p>Smart Canal Watch • คลองบางยาง ต.ไร่ขิง อ.สามพราน</p>
       </div>
     </div>
     <div class="controls">
       <div class="group">
-        <button id="t-cit" class="tab active" type="button" onclick="goTab('cit')">👨‍🌾 มุมมองชาวบ้าน</button>
-        <button id="t-off" class="tab" type="button" onclick="goTab('off')">🏛️ แดชบอร์ดเจ้าหน้าที่</button>
+        <button id="t-cit" class="tab active" type="button">👨‍🌾 มุมมองชาวบ้าน</button>
+        <button id="t-off" class="tab" type="button">🏛️ แดชบอร์ดเจ้าหน้าที่</button>
       </div>
       <div class="group">
-        <button id="b-ok" class="btn-ok selected" type="button" onclick="setState('normal')">ปกติ</button>
-        <button id="b-warn" class="btn-warn" type="button" onclick="setState('warning')">เฝ้าระวัง</button>
-        <button id="b-bad" class="btn-bad" type="button" onclick="setState('danger')">🚨 จำลองปล่อยน้ำเสีย</button>
+        <button id="b-ok" class="btn-ok selected" type="button">ปกติ</button>
+        <button id="b-warn" class="btn-warn" type="button">เฝ้าระวัง</button>
+        <button id="b-bad" class="btn-bad" type="button">🚨 จำลองปล่อยน้ำเสีย</button>
       </div>
     </div>
   </div>
@@ -108,7 +103,7 @@
     <b style="display:block; margin-bottom:3px; color:#0f172a;">LINE OA: โพไซดอน (POSEIDON)</b>
     <span id="toast-msg" style="color:#334155;"></span>
   </div>
-  <button type="button" onclick="document.getElementById('toast').classList.remove('show')" style="background:none; color:#94a3b8; padding:0;">✕</button>
+  <button id="btn-close-toast" type="button" style="background:none; color:#94a3b8; padding:0;">✕</button>
 </div>
 
 <main>
@@ -131,7 +126,7 @@
     </div>
     <div class="line-card">
       <div style="font-size:12px;"><b>🔔 แจ้งเตือนผ่าน LINE OA โพไซดอน</b><br><span style="color:#64748b; font-size:11px;">เตือนภัยล่วงหน้าก่อนน้ำเสียไหลถึงสวน</span></div>
-      <button type="button" onclick="openToast()" style="background:#06C755; color:#fff;">ทดสอบ LINE</button>
+      <button id="btn-test-line" type="button" style="background:#06C755; color:#fff;">ทดสอบ LINE</button>
     </div>
   </section>
 
@@ -139,3 +134,12 @@
   <section id="v-off" class="hidden">
     <div class="kpi-row">
       <div id="k-box" class="kpi" style="border-left:5px solid #10b981;"><div class="m-lbl">สถานะสถานีจุดที่ 1</div><div id="k-st" class="kpi-val" style="color:#059669;">ปกติ (Normal)</div><div class="m-lbl">อัปเดตสดทุก 2 วินาที</div></div>
+      <div class="kpi"><div class="m-lbl">ค่าการนำไฟฟ้า (EC)</div><div id="k-ec" class="kpi-val">415 µS/cm</div><div id="k-ec-s" class="m-sub">อยู่ในเกณฑ์ธรรมชาติ</div></div>
+      <div class="kpi"><div class="m-lbl">สารอินทรีย์เคมี (COD)</div><div id="k-cod" class="kpi-val">18.0 mg/L</div><div id="k-cod-s" class="m-sub">ไม่พบน้ำเสียโรงงาน</div></div>
+      <div class="kpi"><div class="m-lbl">สารหนู (OVA 7000 ASV)</div><div id="k-as" class="kpi-val">2.0 ppb</div><div id="k-as-s" class="m-sub">มาตรฐานไม่เกิน 10 ppb</div></div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="box">
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
+          <div><b style="font-size:15px;">กราฟตรวจวัดคุณภาพน้ำแบบเรียลไทม์</b><div style="font-size:11px; color:#64748b;">YSI EXO2 • s::can UV-Vis • OVA 7000</div></div>
