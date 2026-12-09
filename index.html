@@ -4,161 +4,368 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>โพไซดอน (POSEIDON) | Smart Canal Watch</title>
-    <script src="https://tailwindcss.com"></script>
-    <script src="https://jsdelivr.net"></script>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
-    <script src="https://unpkg.com"></script>
     <style>
-        body { font-family: 'Prompt', sans-serif; }
-        .pulse-danger {
-            animation: pulse-red 1.5s infinite;
+        :root {
+            --bg-body: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-dark: #0f172a;
+            --bg-dark-sub: #1e293b;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --primary: #06b6d4;
+            --emerald: #10b981;
+            --emerald-bg: #ecfdf5;
+            --emerald-border: #a7f3d0;
+            --amber: #f59e0b;
+            --amber-bg: #fffbeb;
+            --amber-border: #fde68a;
+            --red: #ef4444;
+            --red-bg: #fef2f2;
+            --red-border: #fecaca;
+            --line-green: #06C755;
         }
-        @keyframes pulse-red {
-            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            padding: 14px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-container {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            background: linear-gradient(135deg, #06b6d4, #2563eb);
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(6, 182, 212, 0.4);
+        }
+
+        .brand-title {
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge-proto {
+            font-size: 10px;
+            background: rgba(6, 182, 212, 0.2);
+            color: #67e8f9;
+            border: 1px solid rgba(6, 182, 212, 0.4);
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-weight: 500;
+        }
+
+        .brand-sub {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-group {
+            background: var(--bg-dark-sub);
+            padding: 4px;
+            border-radius: 12px;
+            display: flex;
+            gap: 4px;
+            border: 1px solid #334155;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 7px 14px;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn {
+            background: transparent;
+            color: #cbd5e1;
+        }
+
+        .tab-btn:hover {
+            color: #ffffff;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: var(--bg-dark);
+        }
+
+        .sim-normal {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+        }
+        .sim-normal:hover { background: #10b981; color: #fff; }
+
+        .sim-warning {
+            background: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+        }
+        .sim-warning:hover { background: #f59e0b; color: #fff; }
+
+        .sim-danger {
+            background: #e11d48;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .sim-danger:hover { background: #be123c; }
+
+        /* LINE Notification Toast */
+        .line-toast {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            max-width: 360px;
+            width: calc(100% - 40px);
+            background: #ffffff;
+            border-left: 5px solid var(--line-green);
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 16px;
+            z-index: 200;
+            transform: translateX(130%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .line-toast.show {
+            transform: translateX(0);
+        }
+
+        .line-badge {
+            background: var(--line-green);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        .line-content {
+            flex: 1;
+        }
+
+        .line-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .line-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .line-time {
+            font-size: 10px;
+            color: #94a3b8;
+        }
+
+        .line-msg {
+            font-size: 12px;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .line-close {
+            background: transparent;
+            color: #94a3b8;
+            padding: 2px 6px;
+            font-size: 16px;
+        }
+
+        /* Main Layout */
+        main {
+            flex: 1;
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 24px 16px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Citizen View */
+        .citizen-wrapper {
+            max-width: 440px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .status-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 28px 24px;
+            text-align: center;
+            border: 3px solid var(--emerald);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .status-card.warning {
+            border-color: var(--amber);
+            animation: pulseAmber 1.8s infinite;
+        }
+
+        .status-card.danger {
+            border-color: var(--red);
+            animation: pulseRed 1.5s infinite;
+        }
+
+        @keyframes pulseRed {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
             70% { box-shadow: 0 0 0 18px rgba(239, 68, 68, 0); }
             100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
         }
-        .pulse-warning {
-            animation: pulse-amber 1.8s infinite;
-        }
-        @keyframes pulse-amber {
-            0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.6); }
+
+        @keyframes pulseAmber {
+            0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5); }
             70% { box-shadow: 0 0 0 15px rgba(245, 158, 11, 0); }
             100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
         }
-    </style>
-</head>
-<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
 
-    <!-- Top Navigation Bar -->
-    <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-40">
-        <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <div class="bg-gradient-to-tr from-cyan-500 to-blue-600 p-2.5 rounded-xl text-white shadow-md">
-                    <i data-lucide="waves" class="w-6 h-6"></i>
-                </div>
-                <div>
-                    <h1 class="font-bold text-lg tracking-wide flex items-center gap-2">
-                        โพไซดอน (POSEIDON)
-                        <span class="text-[10px] bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-2 py-0.5 rounded-full font-normal">PROTOTYPE</span>
-                    </h1>
-                    <p class="text-xs text-slate-400">Smart Canal Watch • คลองบางยาง ต.ไร่ขิง อ.สามพราน</p>
-                </div>
-            </div>
+        .station-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #475569;
+            margin-bottom: 20px;
+        }
 
-            <!-- Controls -->
-            <div class="flex flex-wrap items-center gap-2">
-                <!-- View Switcher -->
-                <div class="bg-slate-800 p-1 rounded-xl flex text-xs font-medium border border-slate-700">
-                    <button id="btn-citizen" onclick="switchMode('citizen')" class="px-3.5 py-1.5 rounded-lg bg-cyan-500 text-slate-900 font-semibold transition cursor-pointer">
-                        👨‍🌾 มุมมองชาวบ้าน
-                    </button>
-                    <button id="btn-officer" onclick="switchMode('officer')" class="px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white transition cursor-pointer">
-                        🏛️ แดชบอร์ดเจ้าหน้าที่
-                    </button>
-                </div>
+        .dot-live {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--emerald);
+            display: inline-block;
+        }
 
-                <!-- Status Simulator Buttons -->
-                <div class="flex items-center gap-1.5 bg-slate-800 p-1 rounded-xl border border-slate-700">
-                    <button onclick="setWaterState('normal')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white transition cursor-pointer" title="สถานะปกติ">
-                        ปกติ
-                    </button>
-                    <button onclick="setWaterState('warning')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-amber-500/20 text-amber-400 hover:bg-amber-500 hover:text-white transition cursor-pointer" title="สถานะเฝ้าระวัง">
-                        เฝ้าระวัง
-                    </button>
-                    <button onclick="setWaterState('danger')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700 shadow flex items-center gap-1 transition cursor-pointer">
-                        <i data-lucide="siren" class="w-3.5 h-3.5"></i>
-                        จำลองปล่อยน้ำเสีย
-                    </button>
-                </div>
-            </div>
-        </div>
-    </header>
+        /* Traffic Light */
+        .traffic-box {
+            background: #0f172a;
+            width: 92px;
+            margin: 0 auto 20px;
+            padding: 14px 10px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.6);
+        }
 
-    <!-- LINE OA Floating Notification -->
-    <div id="line-toast" class="fixed top-20 right-4 z-50 max-w-sm w-full bg-white border-l-4 border-[#06C755] rounded-2xl shadow-2xl p-4 transform translate-x-[130%] transition-transform duration-500">
-        <div class="flex items-start gap-3">
-            <div class="bg-[#06C755] text-white font-bold text-xs px-2 py-1 rounded-md shrink-0">LINE</div>
-            <div class="flex-1">
-                <div class="flex justify-between items-center">
-                    <p class="font-bold text-sm text-slate-900">LINE OA: โพไซดอน (POSEIDON)</p>
-                    <span class="text-[10px] text-slate-400">เมื่อสักครู่</span>
-                </div>
-                <p id="line-toast-msg" class="text-xs text-slate-600 mt-1 leading-relaxed"></p>
-            </div>
-            <button onclick="hideLineToast()" class="text-slate-400 hover:text-slate-600 cursor-pointer">
-                <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
-        </div>
-    </div>
+        .bulb {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 2px solid #334155;
+            transition: all 0.3s ease;
+        }
 
-    <!-- Main Content -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+        .bulb-red-off { background: #450a0a; }
+        .bulb-red-on { background: #ef4444; box-shadow: 0 0 24px #ef4444; border-color: #fecaca; }
 
-        <!-- ==================== 1. CITIZEN VIEW ==================== -->
-        <section id="view-citizen" class="max-w-md mx-auto space-y-5">
-            
-            <!-- Main Traffic Light Card -->
-            <div id="citizen-card" class="bg-white rounded-3xl shadow-lg p-6 text-center border-2 border-emerald-500 transition-all duration-300">
-                <div class="inline-flex items-center gap-2 bg-slate-100 px-3.5 py-1 rounded-full text-xs font-medium text-slate-600 mb-5">
-                    <span id="live-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
-                    <span>สถานีโพไซดอน จุดที่ 1 (วัดไร่ขิง) • อัปเดตล่าสุด</span>
-                </div>
+        .bulb-yellow-off { background: #451a03; }
+        .bulb-yellow-on { background: #fbbf24; box-shadow: 0 0 24px #fbbf24; border-color: #fde68a; }
 
-                <!-- Traffic Light Housing -->
-                <div class="bg-slate-900 w-24 mx-auto py-3.5 px-2 rounded-2xl flex flex-col items-center gap-3 shadow-inner mb-5">
-                    <div id="light-red" class="w-12 h-12 rounded-full bg-red-950 border-2 border-slate-700 transition-all duration-300"></div>
-                    <div id="light-yellow" class="w-12 h-12 rounded-full bg-amber-950 border-2 border-slate-700 transition-all duration-300"></div>
-                    <div id="light-green" class="w-12 h-12 rounded-full bg-emerald-400 shadow-[0_0_22px_#34d399] border-2 border-emerald-200 transition-all duration-300"></div>
-                </div>
+        .bulb-green-off { background: #064e3b; }
+        .bulb-green-on { background: #34d399; box-shadow: 0 0 24px #34d399; border-color: #a7f3d0; }
 
-                <h2 id="citizen-title" class="text-2xl font-bold text-emerald-600 mb-2">สถานะน้ำ: ปลอดภัย</h2>
-                <div id="citizen-desc" class="text-sm text-slate-700 bg-emerald-50 p-4 rounded-2xl border border-emerald-100 leading-relaxed">
-                    ✅ <b>สูบน้ำเข้าสวนได้ตามปกติ</b> คุณภาพน้ำอยู่ในเกณฑ์มาตรฐาน ไม่พบสารเคมีหรือโลหะหนักปนเปื้อน ช่วยลดค่าน้ำประปาได้ทันที
-                </div>
+        .status-heading {
+            font-size: 24px;
+            font-weight: 700;
+            color: #059669;
+            margin-bottom: 10px;
+        }
 
-                <!-- 3 Key Parameters -->
-                <div class="grid grid-cols-3 gap-2.5 mt-5">
-                    <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200/70">
-                        <p class="text-[11px] text-slate-500">กรด-ด่าง (pH)</p>
-                        <p id="cit-ph" class="text-lg font-bold text-slate-800 mt-0.5">7.2</p>
-                        <p id="cit-ph-tag" class="text-[10px] text-emerald-600 font-medium">ปกติ (6.5-8.5)</p>
-                    </div>
-                    <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200/70">
-                        <p class="text-[11px] text-slate-500">ออกซิเจน (DO)</p>
-                        <p id="cit-do" class="text-lg font-bold text-slate-800 mt-0.5">6.2</p>
-                        <p id="cit-do-tag" class="text-[10px] text-emerald-600 font-medium">mg/L (ดีมาก)</p>
-                    </div>
-                    <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200/70">
-                        <p class="text-[11px] text-slate-500">สารหนู (ASV)</p>
-                        <p id="cit-as" class="text-lg font-bold text-slate-800 mt-0.5">2.0</p>
-                        <p id="cit-as-tag" class="text-[10px] text-emerald-600 font-medium">ppb (ปลอดภัย)</p>
-                    </div>
-                </div>
-            </div>
+        .advice-box {
+            font-size: 14px;
+            line-height: 1.6;
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: var(--emerald-bg);
+            border: 1px solid var(--emerald-border);
+            color: #065f46;
+            margin-bottom: 20px;
+        }
 
-            <!-- LINE Notification Card -->
-            <div class="bg-white rounded-2xl shadow-sm p-4 flex items-center justify-between border border-slate-200">
-                <div class="flex items-center gap-3">
-                    <div class="bg-emerald-100 text-emerald-700 p-2.5 rounded-xl">
-                        <i data-lucide="bell-ring" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-semibold text-sm">รับแจ้งเตือนผ่าน LINE OA โพไซดอน</h3>
-                        <p class="text-xs text-slate-500">เตือนภัยล่วงหน้าก่อนน้ำเสียไหลถึงสวนของคุณ</p>
-                    </div>
-                </div>
-                <button onclick="showLineToast()" class="bg-[#06C755] hover:bg-[#05b34c] text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer shrink-0">
-                    ทดสอบ LINE
-                </button>
-            </div>
-        </section>
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
 
-        <!-- ==================== 2. OFFICER DASHBOARD ==================== -->
-        <section id="view-officer" class="hidden space-y-6">
-            
-            <!-- KPI Row -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div id="off-status-box" class="bg-white p-4 rounded-2xl shadow-sm border-l-4 border-emerald-500">
-                    <p class="text-xs text-slate-500 font-medium">สถานะสถานีโพไซดอน จุดที่ 1</p>
-                    <p id="off-status-text" class="text-xl font-bold text-emerald-600 mt-1">ปกติ (Normal)</p>
+        .metric-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
