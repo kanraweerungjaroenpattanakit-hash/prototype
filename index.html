@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โพไซดอน (POSEIDON) | Smart Canal Watch</title>
+    <script src="https://tailwindcss.com"></script>
+    <script src="https://jsdelivr.net"></script>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <script src="https://unpkg.com"></script>
+    <style>
+        body { font-family: 'Prompt', sans-serif; }
+        .pulse-danger {
+            animation: pulse-red 1.5s infinite;
+        }
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { box-shadow: 0 0 0 18px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .pulse-warning {
+            animation: pulse-amber 1.8s infinite;
+        }
+        @keyframes pulse-amber {
+            0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.6); }
+            70% { box-shadow: 0 0 0 15px rgba(245, 158, 11, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-gradient-to-tr from-cyan-500 to-blue-600 p-2.5 rounded-xl text-white shadow-md">
+                    <i data-lucide="waves" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg tracking-wide flex items-center gap-2">
+                        โพไซดอน (POSEIDON)
+                        <span class="text-[10px] bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-2 py-0.5 rounded-full font-normal">PROTOTYPE</span>
+                    </h1>
+                    <p class="text-xs text-slate-400">Smart Canal Watch • คลองบางยาง ต.ไร่ขิง อ.สามพราน</p>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- View Switcher -->
+                <div class="bg-slate-800 p-1 rounded-xl flex text-xs font-medium border border-slate-700">
+                    <button id="btn-citizen" onclick="switchMode('citizen')" class="px-3.5 py-1.5 rounded-lg bg-cyan-500 text-slate-900 font-semibold transition cursor-pointer">
+                        👨‍🌾 มุมมองชาวบ้าน
+                    </button>
+                    <button id="btn-officer" onclick="switchMode('officer')" class="px-3.5 py-1.5 rounded-lg text-slate-300 hover:text-white transition cursor-pointer">
+                        🏛️ แดชบอร์ดเจ้าหน้าที่
+                    </button>
+                </div>
+
+                <!-- Status Simulator Buttons -->
+                <div class="flex items-center gap-1.5 bg-slate-800 p-1 rounded-xl border border-slate-700">
+                    <button onclick="setWaterState('normal')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white transition cursor-pointer" title="สถานะปกติ">
+                        ปกติ
+                    </button>
+                    <button onclick="setWaterState('warning')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-amber-500/20 text-amber-400 hover:bg-amber-500 hover:text-white transition cursor-pointer" title="สถานะเฝ้าระวัง">
+                        เฝ้าระวัง
+                    </button>
+                    <button onclick="setWaterState('danger')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700 shadow flex items-center gap-1 transition cursor-pointer">
+                        <i data-lucide="siren" class="w-3.5 h-3.5"></i>
+                        จำลองปล่อยน้ำเสีย
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- LINE OA Floating Notification -->
+    <div id="line-toast" class="fixed top-20 right-4 z-50 max-w-sm w-full bg-white border-l-4 border-[#06C755] rounded-2xl shadow-2xl p-4 transform translate-x-[130%] transition-transform duration-500">
+        <div class="flex items-start gap-3">
+            <div class="bg-[#06C755] text-white font-bold text-xs px-2 py-1 rounded-md shrink-0">LINE</div>
+            <div class="flex-1">
+                <div class="flex justify-between items-center">
+                    <p class="font-bold text-sm text-slate-900">LINE OA: โพไซดอน (POSEIDON)</p>
+                    <span class="text-[10px] text-slate-400">เมื่อสักครู่</span>
+                </div>
+                <p id="line-toast-msg" class="text-xs text-slate-600 mt-1 leading-relaxed"></p>
+            </div>
+            <button onclick="hideLineToast()" class="text-slate-400 hover:text-slate-600 cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+        <!-- ==================== 1. CITIZEN VIEW ==================== -->
+        <section id="view-citizen" class="max-w-md mx-auto space-y-5">
+            
+            <!-- Main Traffic Light Card -->
+            <div id="citizen-card" class="bg-white rounded-3xl shadow-lg p-6 text-center border-2 border-emerald-500 transition-all duration-300">
+                <div class="inline-flex items-center gap-2 bg-slate-100 px-3.5 py-1 rounded-full text-xs font-medium text-slate-600 mb-5">
+                    <span id="live-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                    <span>สถานีโพไซดอน จุดที่ 1 (วัดไร่ขิง) • อัปเดตล่าสุด</span>
+                </div>
+
+                <!-- Traffic Light Housing -->
+                <div class="bg-slate-900 w-24 mx-auto py-3.5 px-2 rounded-2xl flex flex-col items-center gap-3 shadow-inner mb-5">
+                    <div id="light-red" class="w-12 h-12 rounded-full bg-red-950 border-2 border-slate-700 transition-all duration-300"></div>
+                    <div id="light-yellow" class="w-12 h-12 rounded-full bg-amber-950 border-2 border-slate-700 transition-all duration-300"></div>
+                    <div id="light-green" class="w-12 h-12 rounded-full bg-emerald-400 shadow-[0_0_22px_#34d399] border-2 border-emerald-200 transition-all duration-300"></div>
+                </div>
+
+                <h2 id="citizen-title" class="text-2xl font-bold text-emerald-600 mb-2">สถานะน้ำ: ปลอดภัย</h2>
+                <div id="citizen-desc" class="text-sm text-slate-700 bg-emerald-50 p-4 rounded-2xl border border-emerald-100 leading-relaxed">
+                    ✅ <b>สูบน้ำเข้าสวนได้ตามปกติ</b> คุณภาพน้ำอยู่ในเกณฑ์มาตรฐาน ไม่พบสารเคมีหรือโลหะหนักปนเปื้อน ช่วยลดค่าน้ำประปาได้ทันที
+                </div>
+
+                <!-- 3 Key Parameters -->
+                <div class="grid grid-cols-3 gap-2.5 mt-5">
+                    <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200/70">
+                        <p class="text-[11px] text-slate-500">กรด-ด่าง (pH)</p>
+                        <p id="cit-ph" class="text-lg font-bold text-slate-800 mt-0.5">7.2</p>
+                        <p id="cit-ph-tag" class="text-[10px] text-emerald-600 font-medium">ปกติ (6.5-8.5)</p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200/70">
+                        <p class="text-[11px] text-slate-500">ออกซิเจน (DO)</p>
+                        <p id="cit-do" class="text-lg font-bold text-slate-800 mt-0.5">6.2</p>
+                        <p id="cit-do-tag" class="text-[10px] text-emerald-600 font-medium">mg/L (ดีมาก)</p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200/70">
+                        <p class="text-[11px] text-slate-500">สารหนู (ASV)</p>
+                        <p id="cit-as" class="text-lg font-bold text-slate-800 mt-0.5">2.0</p>
+                        <p id="cit-as-tag" class="text-[10px] text-emerald-600 font-medium">ppb (ปลอดภัย)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LINE Notification Card -->
+            <div class="bg-white rounded-2xl shadow-sm p-4 flex items-center justify-between border border-slate-200">
+                <div class="flex items-center gap-3">
+                    <div class="bg-emerald-100 text-emerald-700 p-2.5 rounded-xl">
+                        <i data-lucide="bell-ring" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-sm">รับแจ้งเตือนผ่าน LINE OA โพไซดอน</h3>
+                        <p class="text-xs text-slate-500">เตือนภัยล่วงหน้าก่อนน้ำเสียไหลถึงสวนของคุณ</p>
+                    </div>
+                </div>
+                <button onclick="showLineToast()" class="bg-[#06C755] hover:bg-[#05b34c] text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer shrink-0">
+                    ทดสอบ LINE
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 2. OFFICER DASHBOARD ==================== -->
+        <section id="view-officer" class="hidden space-y-6">
+            
+            <!-- KPI Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div id="off-status-box" class="bg-white p-4 rounded-2xl shadow-sm border-l-4 border-emerald-500">
+                    <p class="text-xs text-slate-500 font-medium">สถานะสถานีโพไซดอน จุดที่ 1</p>
+                    <p id="off-status-text" class="text-xl font-bold text-emerald-600 mt-1">ปกติ (Normal)</p>
